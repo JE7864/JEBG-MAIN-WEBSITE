@@ -9,8 +9,8 @@
     "operatingSystem": "Windows",
     "fileSize": "56.9 MiB",
     "releaseDate": "2026-09-21",
-    "downloadUrl": "https://github.com/JE7864/JEBG-USSS-WEBSITE/releases/download/basic-v3.7.1/JEBG-USSS-Basic-v3.7.1-Setup.exe",
-    "releaseNotesUrl": "https://github.com/JE7864/JEBG-USSS-WEBSITE/releases/tag/basic-v3.7.1",
+    "downloadUrl": "https://github.com/JE7864/JEBG-MAIN-WEBSITE/releases/download/usss-v3.7.1/JEBG-USSS-Basic-v3.7.1-Setup.exe",
+    "releaseNotesUrl": "https://github.com/JE7864/JEBG-MAIN-WEBSITE/releases/tag/usss-v3.7.1",
     "sha256": "1b2feb70aaaf1240dad6c46ef6b43a2620b3cbb7a7e3761de76fe37822280c5a"
   },
   {
@@ -23,8 +23,8 @@
     "operatingSystem": "Windows",
     "fileSize": "56.9 MiB",
     "releaseDate": "2026-09-21",
-    "downloadUrl": "https://github.com/JE7864/JEBG-USSS-WEBSITE/releases/download/visual-v3.7.1/JEBG-USSS-Visual-v3.7.1-Setup.exe",
-    "releaseNotesUrl": "https://github.com/JE7864/JEBG-USSS-WEBSITE/releases/tag/visual-v3.7.1",
+    "downloadUrl": "https://github.com/JE7864/JEBG-MAIN-WEBSITE/releases/download/usss-v3.7.1/JEBG-USSS-Visual-v3.7.1-Setup.exe",
+    "releaseNotesUrl": "https://github.com/JE7864/JEBG-MAIN-WEBSITE/releases/tag/usss-v3.7.1",
     "sha256": "02a25ae86f54276adf72fbf748031cea2907998ec7a4ef9949758bc35a27fde7"
   }
 ]

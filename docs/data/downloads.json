@@ -1,1 +1,30 @@
-[]
+[
+  {
+    "enabled": true,
+    "product": "JEBG Unit Security & Surveillance System",
+    "title": "JEBG USSS Basic — Windows Installer",
+    "description": "Basic Edition setup for JEBG USSS alarm monitoring and standard alarm engineering.",
+    "category": "installers",
+    "version": "v3.7.1",
+    "operatingSystem": "Windows",
+    "fileSize": "56.9 MiB",
+    "releaseDate": "2026-09-21",
+    "downloadUrl": "https://github.com/JE7864/JEBG-USSS-WEBSITE/releases/download/basic-v3.7.1/JEBG-USSS-Basic-v3.7.1-Setup.exe",
+    "releaseNotesUrl": "https://github.com/JE7864/JEBG-USSS-WEBSITE/releases/tag/basic-v3.7.1",
+    "sha256": "1b2feb70aaaf1240dad6c46ef6b43a2620b3cbb7a7e3761de76fe37822280c5a"
+  },
+  {
+    "enabled": true,
+    "product": "JEBG Unit Security & Surveillance System",
+    "title": "JEBG USSS Visual — Windows Installer",
+    "description": "Visual Edition setup for JEBG USSS with graphical alarm engineering. Features depend on this release version.",
+    "category": "installers",
+    "version": "v3.7.1",
+    "operatingSystem": "Windows",
+    "fileSize": "56.9 MiB",
+    "releaseDate": "2026-09-21",
+    "downloadUrl": "https://github.com/JE7864/JEBG-USSS-WEBSITE/releases/download/visual-v3.7.1/JEBG-USSS-Visual-v3.7.1-Setup.exe",
+    "releaseNotesUrl": "https://github.com/JE7864/JEBG-USSS-WEBSITE/releases/tag/visual-v3.7.1",
+    "sha256": "02a25ae86f54276adf72fbf748031cea2907998ec7a4ef9949758bc35a27fde7"
+  }
+]

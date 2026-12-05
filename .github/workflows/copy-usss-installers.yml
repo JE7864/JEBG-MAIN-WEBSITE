@@ -1,0 +1,58 @@
+name: Copy USSS installers to main downloads
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/copy-usss-installers.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: copy-usss-installers
+  cancel-in-progress: false
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Copy installers and verify SHA-256
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, urllib.request, urllib.error
+          repo = os.environ["GITHUB_REPOSITORY"]
+          token = os.environ["GH_TOKEN"]
+          base = "https://api.github.com/repos/" + repo
+          tag = "usss-v3.7.1"
+          def api(url, method="GET", data=None, binary=False):
+              payload = data if binary else (json.dumps(data).encode() if data is not None else None)
+              headers = {"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/octet-stream" if binary else "application/json"}
+              with urllib.request.urlopen(urllib.request.Request(url, data=payload, headers=headers, method=method), timeout=180) as response:
+                  return json.load(response)
+          try:
+              release = api(base + "/releases/tags/" + tag)
+          except urllib.error.HTTPError as error:
+              if error.code != 404:
+                  raise
+              release = api(base + "/releases", "POST", {"tag_name":tag,"name":"JEBG USSS Basic & Visual v3.7.1","body":"Windows installers for JEBG Unit Security & Surveillance System, Basic and Visual Editions. Copied from the original product releases and verified against their SHA-256 checksums.","draft":True,"prerelease":False})
+          assets = [{"url":"https://github.com/JE7864/JEBG-USSS-WEBSITE/releases/download/basic-v3.7.1/JEBG-USSS-Basic-v3.7.1-Setup.exe","name":"JEBG-USSS-Basic-v3.7.1-Setup.exe","sha256":"1b2feb70aaaf1240dad6c46ef6b43a2620b3cbb7a7e3761de76fe37822280c5a"},{"url":"https://github.com/JE7864/JEBG-USSS-WEBSITE/releases/download/visual-v3.7.1/JEBG-USSS-Visual-v3.7.1-Setup.exe","name":"JEBG-USSS-Visual-v3.7.1-Setup.exe","sha256":"02a25ae86f54276adf72fbf748031cea2907998ec7a4ef9949758bc35a27fde7"}]
+          for item in assets:
+              existing = next((asset for asset in release["assets"] if asset["name"] == item["name"]), None)
+              if existing:
+                  if existing.get("digest") != "sha256:" + item["sha256"]:
+                      raise RuntimeError("Existing asset checksum mismatch: " + item["name"])
+                  print("Verified existing asset: " + item["name"])
+                  continue
+              with urllib.request.urlopen(item["url"], timeout=180) as response:
+                  data = response.read()
+              if hashlib.sha256(data).hexdigest() != item["sha256"]:
+                  raise RuntimeError("Source checksum mismatch: " + item["name"])
+              uploaded = api(release["upload_url"].split("{")[0] + "?name=" + item["name"], "POST", data, binary=True)
+              if uploaded.get("digest") != "sha256:" + item["sha256"]:
+                  raise RuntimeError("Uploaded checksum mismatch: " + item["name"])
+              print("Copied and verified: " + item["name"])
+          if release["draft"]:
+              api(base + "/releases/" + str(release["id"]), "PATCH", {"draft":False})
+          print("Published verified installers in " + repo)
+          
+          PY

@@ -31,7 +31,7 @@
     "enabled": true,
     "product": "JEBG Session Monitor",
     "title": "JEBG Session Monitor — Windows Installer",
-    "description": "Single setup wizard selects the x64 or x86 build, adds a Start menu shortcut and registers uninstall in Windows Settings. Includes a 30-day free trial starting on first launch. Requires .NET Framework 4.8 or later. If WebView2 is missing, setup installs it through Microsoft’s bootstrapper and requires internet access. Installer is unsigned; installation and uninstall testing on native Windows is pending.",
+    "description": "Windows setup for JEBG Session Monitor with automatic x64/x86 selection. Includes a 30-day free trial starting on first launch.",
     "category": "installers",
     "version": "v1.8",
     "operatingSystem": "Windows 10 or 11 · x64 / x86",
